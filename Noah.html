@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coslink</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at 50% 30%, #111 0%, #000 60%);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 840px;
+    padding: 40px 24px;
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.profile-wrapper {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 60px auto;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+    box-shadow: 0 0 40px rgba(255,255,255,0.03);
+}
+
+.profile {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+h1 {
+    font-size: 80px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 30px;
+    transition: opacity 0.4s ease;
+}
+
+p {
+    font-size: 24px;
+    color: #a0a0a0;
+    line-height: 1.7;
+    margin-bottom: 100px;
+    transition: opacity 0.4s ease;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+}
+
+.main-button {
+    padding: 22px 60px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(10px);
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.main-button:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.08);
+    box-shadow: 0 15px 40px rgba(255,255,255,0.06);
+}
+
+/* Noah mode transition */
+.fade-out {
+    opacity: 0;
+}
+
+.noah-mode h1,
+.noah-mode p {
+    letter-spacing: 2px;
+}
+
+.noah-mode .main-button {
+    font-size: 28px;
+    padding: 30px 90px;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="container">
+
+    <div class="profile-wrapper">
+        <img src="your-profile-image.jpg" alt="Profile" class="profile">
+    </div>
+
+    <h1 id="title">Hey there!</h1>
+
+    <p id="description">
+        I'm Coslink, the creator of this website. 
+        You can contact me or explore the site using the button below.
+    </p>
+
+    <div class="button-container">
+        <button class="main-button" onclick="activateNoah()">Enter</button>
+    </div>
+
+</div>
+
+<script>
+function activateNoah() {
+    const title = document.getElementById("title");
+    const desc = document.getElementById("description");
+    const container = document.getElementById("container");
+    const button = document.querySelector(".main-button");
+
+    title.classList.add("fade-out");
+    desc.classList.add("fade-out");
+
+    setTimeout(() => {
+        title.innerText = "Noah Channel";
+        desc.innerText = "Noah Channel";
+        button.innerText = "Noah";
+        title.classList.remove("fade-out");
+        desc.classList.remove("fade-out");
+        container.classList.add("noah-mode");
+    }, 300);
+}
+</script>
+
+</body>
+</html>
